@@ -3,7 +3,7 @@
   "short_name": "Makan Radar",
   "description": "Spin to pick what to eat from your own list of favourite dishes and places.",
   "id": "./",
-  "start_url": "./",
+  "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

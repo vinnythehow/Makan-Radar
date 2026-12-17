@@ -1,9 +1,11 @@
 // Makan Radar service worker: makes the app installable and work offline.
 // Bump VERSION whenever you change any file so phones pick up the update.
-const VERSION = 'mr-v2';
+const VERSION = 'mr-v3';
 const CORE = [
   './',
   './index.html',
+  './app.html',
+  './icons/qr.png',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -48,8 +50,9 @@ self.addEventListener('fetch', e => {
   if (req.mode === 'navigate') {
     e.respondWith(
       fetch(req)
-        .then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put('./index.html', copy)); return res; })
-        .catch(() => caches.match('./index.html'))
+        .then(res => { if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); } return res; })
+        .catch(() => caches.match(req, { ignoreSearch: true })
+          .then(hit => hit || caches.match(url.pathname.endsWith('app.html') ? './app.html' : './index.html')))
     );
     return;
   }
