@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36492550/README.md)
 <p align="center">
   <img src="icons/icon-192.png" width="96" alt="Makan Radar icon">
 </p>
@@ -66,7 +65,7 @@ Laksa,328 Katong Laksa,Katong,Peranakan,$,spicy,,yes,51 East Coast Road,,428770,
 
 ## Your data
 
-Everything is stored in your phone's browser storage. Nothing is uploaded and there is no account. Uninstalling the app or clearing browser data deletes your list, so use **Export** now and then to keep a backup. To move to a new phone, export on the old one and import on the new one.
+Everything is stored in your phone's browser storage. Your list is never uploaded and there is no account. The app sends anonymous usage counts (visits, installs, first opens) to [GoatCounter](https://www.goatcounter.com), with no cookies and no personal info. Uninstalling the app or clearing browser data deletes your list, so use **Export** now and then to keep a backup. To move to a new phone, export on the old one and import on the new one.
 
 ## How it's built
 

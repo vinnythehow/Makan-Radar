@@ -117,6 +117,10 @@ legend{font:400 16px "Dela Gothic One",sans-serif;padding:0}
 @media(prefers-reduced-motion:reduce){.spinning .sweep{animation:none}}
 @media(max-width:420px){.grid{grid-template-columns:minmax(0,1fr)}}
 </style>
+<script>
+(function(){if(location.hash==='#preview')return;
+var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://vinnythehow.goatcounter.com/count');document.head.appendChild(s);})();
+</script>
 </head>
 <body>
 <header class="top">
@@ -209,12 +213,12 @@ legend{font:400 16px "Dela Gothic One",sans-serif;padding:0}
     <div class="panel kopi-p">
       <h3>Like Makan Radar?</h3>
       <p class="small">It's free, no ads. If it settled your makan dilemma, you can belanja me a kopi. No pressure one.</p>
-      <a class="btn kopi" href="https://buymeacoffee.com/vinnythehow" target="_blank" rel="noopener">☕ Belanja me a kopi</a>
+      <a class="btn kopi" data-gc="kopi-click" data-gc-title="Kopi link: app Import tab" href="https://buymeacoffee.com/vinnythehow" target="_blank" rel="noopener">☕ Belanja me a kopi</a>
     </div>
   </section>
 
   <p class="sync" id="sync">Opening your list...</p>
-  <footer class="copy">&copy; <span id="yr">2026</span> VinnytheHow · <a href="https://buymeacoffee.com/vinnythehow" target="_blank" rel="noopener">Belanja me a kopi ☕</a></footer>
+  <footer class="copy">&copy; <span id="yr">2026</span> VinnytheHow · <a data-gc="kopi-click" data-gc-title="Kopi link: app footer" href="https://buymeacoffee.com/vinnythehow" target="_blank" rel="noopener">Belanja me a kopi ☕</a></footer>
 </main>
 
 <dialog id="dlg">
@@ -250,6 +254,9 @@ legend{font:400 16px "Dela Gothic One",sans-serif;padding:0}
 <script>
 {
 const $=i=>document.getElementById(i);
+/* GoatCounter: anonymous counts only (no cookies, no personal info, the food list is never sent) */
+function gc(path,title){let n=0;(function go(){const g=window.goatcounter;if(g&&g.count){try{g.count({path:path,title:title||path,event:true})}catch(e){}}else if(n++<20)setTimeout(go,500)})()}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-gc]');if(a)gc(a.dataset.gc,a.dataset.gcTitle)},true);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PR=['','$','$$','$$$','$$$$'],PRT=['','under S$8','S$8–20','S$20–50','S$50+'];
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -465,6 +472,8 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 
 /* boot */
+/* count each new install once: the first time the app is opened on this phone */
+if(location.hash!=='#preview'){try{if(!localStorage.getItem('mr.firstOpen')){const ua=navigator.userAgent,p=/android/i.test(ua)?'Android':(/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))?'iPhone/iPad':'Other';localStorage.setItem('mr.firstOpen',String(Date.now()));gc('first-open','New install: first open ('+p+')')}}catch(e){}}
 $('yr').textContent=Math.max(2026,new Date().getFullYear());
 initFilterInputs();
 $('l-sort').value=LS.get('mr.sort','dish');

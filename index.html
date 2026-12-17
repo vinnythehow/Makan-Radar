@@ -131,6 +131,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .key{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;border-radius:8px;background:var(--soft);border:2px solid var(--line);font-weight:800;vertical-align:middle}
 @media(prefers-reduced-motion:reduce){.mini-radar::before,.mini-radar::after,.sign,.install{animation:none}html{scroll-behavior:auto}}
 </style>
+<script data-goatcounter="https://vinnythehow.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -251,7 +252,8 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       <details>
         <summary><span class="ic" aria-hidden="true">🔒</span><span class="t"><b>Your data and privacy</b><span>Where your list is kept</span></span></summary>
         <div class="g">
-          <p>Your list is saved <b>only on your phone</b>. There's no account, nothing is uploaded, and nobody else can see it, not even me.</p>
+          <p>Your list is saved <b>only on your phone</b>. There's no account, your list is never uploaded, and nobody else can see it, not even me.</p>
+          <p>To know how many people use the app, it sends anonymous counts (like "page visited" or "app opened for the first time") to <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a>. No cookies, no names, and nothing about your food list.</p>
           <p>Because of that, uninstalling the app or clearing your browser data will wipe your list. Export a backup once in a while to be safe.</p>
         </div>
       </details>
@@ -262,7 +264,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     <p class="kick">Got questions?</p>
     <h2>FAQ</h2>
     <h3>Is it really free?</h3>
-    <p>Yes. No ads, no sign-up, no in-app purchases. If you like it, you can <a href="https://buymeacoffee.com/vinnythehow" target="_blank" rel="noopener">belanja me a kopi</a>, but no pressure one.</p>
+    <p>Yes. No ads, no sign-up, no in-app purchases. If you like it, you can <a data-gc="kopi-click" data-gc-title="Kopi link: guide FAQ" href="https://buymeacoffee.com/vinnythehow" target="_blank" rel="noopener">belanja me a kopi</a>, but no pressure one.</p>
     <h3>Why can't I use the app on this page?</h3>
     <p>This page is just the guide. The real app only opens once it's installed, so it runs full screen and still works without internet.</p>
     <h3>No install button on my iPhone?</h3>
@@ -292,7 +294,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 
 <footer>
   <p class="kopi-t">Like Makan Radar? It's free, but a kopi keeps me going.</p>
-  <a class="kopi" href="https://buymeacoffee.com/vinnythehow" target="_blank" rel="noopener">☕ Belanja me a kopi</a>
+  <a class="kopi" data-gc="kopi-click" data-gc-title="Kopi link: guide page" href="https://buymeacoffee.com/vinnythehow" target="_blank" rel="noopener">☕ Belanja me a kopi</a>
   <p style="margin:14px 0 0">&copy; <span id="yr">2026</span> VinnytheHow · Makan Radar</p>
 </footer>
 
@@ -313,6 +315,9 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 <script>
 {
 const $=i=>document.getElementById(i);
+/* GoatCounter: anonymous counts only (no cookies, no personal info, the food list is never sent) */
+function gc(path,title){let n=0;(function go(){const g=window.goatcounter;if(g&&g.count){try{g.count({path:path,title:title||path,event:true})}catch(e){}}else if(n++<20)setTimeout(go,500)})()}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-gc]');if(a)gc(a.dataset.gc,a.dataset.gcTitle)},true);
 const ua=navigator.userAgent;
 const ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const android=/android/i.test(ua);
@@ -321,7 +326,7 @@ const iosNotSafari=ios&&/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
 let deferred=null;
 
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
-addEventListener('appinstalled',()=>{deferred=null;$('done').hidden=false;$('bar').classList.remove('on');$('done').scrollIntoView({behavior:'smooth',block:'center'})});
+addEventListener('appinstalled',()=>{gc('installed','Installed (Android/Chrome)');deferred=null;$('done').hidden=false;$('bar').classList.remove('on');$('done').scrollIntoView({behavior:'smooth',block:'center'})});
 
 const sheets={
   ios:['Install on iPhone',`<ol><li>Tap the <b>Share</b> button <span class="key">⬆︎</span> at the bottom of Safari.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. Then open <b>Makan Radar</b> from your home screen.</li></ol>`],
@@ -330,10 +335,11 @@ const sheets={
   android:['Install on Android',`<ol><li>Tap the <span class="key">⋮</span> menu at the top right of Chrome.</li><li>Tap <b>Install app</b> (or <b>Add to Home screen</b>).</li><li>Tap <b>Install</b>. Then open <b>Makan Radar</b> from your home screen.</li></ol><p style="color:var(--mut);font-size:15px">Using Samsung Internet? Tap <span class="key">☰</span>, then <b>Add page to</b> → <b>Home screen</b>.</p>`],
   desktop:['Install on your phone',`<p>Makan Radar is made for phones. Scan the QR code at the bottom of this page with your phone camera, then tap the install button there.</p><p style="color:var(--mut);font-size:15px">Want it on this computer too? In Chrome or Edge, click the install icon at the right of the address bar.</p>`]
 };
-function sheet(k){const [t,b]=sheets[k];$('h-title').textContent=t;$('h-body').innerHTML=b;try{$('help').showModal()}catch(e){$('help').setAttribute('open','')}}
+function sheet(k){gc('install-help-'+k,'Install help shown: '+k);const [t,b]=sheets[k];$('h-title').textContent=t;$('h-body').innerHTML=b;try{$('help').showModal()}catch(e){$('help').setAttribute('open','')}}
 $('h-close').addEventListener('click',()=>{try{$('help').close()}catch(e){$('help').removeAttribute('open')}});
 
 async function install(){
+  gc('install-tap','Install button tapped');
   if(inApp)return sheet('inApp');
   if(deferred){deferred.prompt();try{const r=await deferred.userChoice;if(r&&r.outcome==='accepted')$('done').hidden=false}catch(e){}deferred=null;return}
   if(ios)return sheet(iosNotSafari?'iosOther':'ios');
