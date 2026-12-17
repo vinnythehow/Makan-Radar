@@ -1,0 +1,93 @@
+[README.md](https://github.com/user-attachments/files/36492550/README.md)
+<p align="center">
+  <img src="icons/icon-192.png" width="96" alt="Makan Radar icon">
+</p>
+
+<h1 align="center">Makan Radar</h1>
+
+<p align="center">
+  <b>Can't decide what to makan? Spin lah!</b><br>
+  A free food picker app for your phone that chooses from your own list of favourite dishes and places.
+</p>
+
+<p align="center">
+  <a href="https://vinnythehow.github.io/Makan-Radar/"><b>📲 Install the app</b></a> ·
+  <a href="https://buymeacoffee.com/vinnythehow">☕ Belanja me a kopi</a>
+</p>
+
+---
+
+## What it does
+
+Stop the endless *"eat what ah?" … "anything lor"* loop. Add the food spots you love, tell the radar what you're craving, and spin. It picks one for you.
+
+- 🎯 **Spin the radar** for a random pick from your own list
+- 🌶️ **Filter by craving**: keyword, cuisine, area, budget and favourites
+- 🔁 **Skips places you ate at recently**, from 1 to 30 days
+- ⭐ **Favourites** get a better chance of being picked
+- 🍜 **Die die must try**: note the one dish you must order at each place
+- 📍 **Address, postal code and Google Maps directions**
+- 🕒 **Opening hours** for each spot
+- 📥 **Import and export** your list as CSV or JSON, or share it on WhatsApp or Telegram
+- 📴 **Works offline** once installed
+- 🔒 **Private**: your list is saved only on your phone. No login, no ads
+
+## Install it
+
+Open **[vinnythehow.github.io/Makan-Radar](https://vinnythehow.github.io/Makan-Radar/)** on your phone, or scan this:
+
+<p align="center">
+  <img src="icons/qr.png" width="200" alt="QR code to install Makan Radar">
+</p>
+
+| Phone | Steps |
+|---|---|
+| **Android** (Chrome) | Tap the yellow **Install** button, or ⋮ menu → **Install app** |
+| **iPhone** (Safari) | Tap **Share** → **Add to Home Screen** |
+
+> Opened the link inside WhatsApp, Instagram or Telegram? Open it in Chrome or Safari first. In-app browsers can't install apps.
+
+The website is a guide and install page. The app itself opens from your home screen once it's installed.
+
+## Import format
+
+CSV columns, in this order if there's no header row:
+
+```
+dish, place, area, cuisine, price, tags, notes, favourite, address1, address2, postal, hours, musttry
+```
+
+Only `dish` and `place` are required. Price can be `$` to `$$$$` or a typical spend in SGD. Separate tags with semicolons.
+
+```csv
+dish,place,area,cuisine,price,tags,notes,favourite,address1,address2,postal,hours,musttry
+Laksa,328 Katong Laksa,Katong,Peranakan,$,spicy,,yes,51 East Coast Road,,428770,Daily 9:30am-9:30pm,Laksa with cockles
+```
+
+## Your data
+
+Everything is stored in your phone's browser storage. Nothing is uploaded and there is no account. Uninstalling the app or clearing browser data deletes your list, so use **Export** now and then to keep a backup. To move to a new phone, export on the old one and import on the new one.
+
+## How it's built
+
+A Progressive Web App (PWA): plain HTML, CSS and JavaScript, with no frameworks and no build step. It's hosted for free on GitHub Pages.
+
+| File | What it is |
+|---|---|
+| `index.html` | Guide and install page (the website) |
+| `app.html` | The actual app, which opens only when installed |
+| `manifest.webmanifest` | App name, icons and colours used when installing |
+| `sw.js` | Service worker that makes the app work offline |
+| `icons/` | App icons and the QR code |
+
+**Releasing an update:** upload the changed files, then bump `VERSION` in `sw.js` (for example `mr-v4` to `mr-v5`) so installed phones pick up the new version. To test the app in a normal browser, open `app.html#preview`.
+
+## Support
+
+Makan Radar is free. If it settled your makan dilemma, you can [belanja me a kopi ☕](https://buymeacoffee.com/vinnythehow). No pressure one!
+
+More of my 3D designs and projects: [vwx.sg](https://vwx.sg) · MakerWorld [@VinnytheHow](https://makerworld.com/en/@VinnytheHow)
+
+---
+
+<p align="center">© 2026 VinnytheHow · Made in Singapore 🇸🇬</p>
