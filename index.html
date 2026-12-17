@@ -82,6 +82,7 @@ ul{list-style:none;margin:0;padding:0}
 .empty{text-align:center;padding:24px 8px}
 .empty p{color:var(--mut)}
 .sync{font-size:13px;color:var(--mut);text-align:center;margin-top:28px}
+.copy{font-size:12px;color:var(--mut);text-align:center;margin-top:10px;opacity:.8}
 .banner{background:var(--yel);color:#1a1311;border-radius:14px;padding:12px 14px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .banner p{margin:0;flex:1 1 200px;font-weight:600}
 .banner .btn{border-color:#1a1311;background:#fff;color:#1a1311}
@@ -95,6 +96,15 @@ dialog h3{font-size:22px}
 #toast[hidden]{display:none}
 #toast button{background:var(--yel);color:#1a1311;border:0;border-radius:10px;min-height:40px;padding:6px 14px;font-weight:800}
 .small{font-size:14px;color:var(--mut)}
+.must{max-width:420px;margin:12px auto 0;background:var(--yel);color:#1a1311;border-radius:14px;padding:10px 14px;text-align:center}
+.must-k{display:block;font:400 13px "Dela Gothic One",sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.must b{font-size:18px}
+.addr{max-width:420px;margin:10px auto 0;text-align:center;font-size:15px}
+.addr p{margin:4px 0}
+.mt{display:inline-block;font-size:12px;font-weight:800;background:var(--yel);color:#1a1311;border-radius:6px;padding:1px 7px;margin:4px 4px 0 0}
+.dlink{display:inline-block;margin-top:8px;color:var(--red);font-weight:600}
+fieldset{border:0;padding:0;margin:14px 0 0}
+legend{font:400 16px "Dela Gothic One",sans-serif;padding:0}
 @media(prefers-reduced-motion:reduce){.spinning .sweep{animation:none}}
 @media(max-width:420px){.grid{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -116,12 +126,17 @@ dialog h3{font-size:22px}
       <div class="core"><small id="r-kick">Hungry?</small><h2 id="r-dish">What to makan?</h2><p id="r-place">Spin and I'll pick from your list</p></div>
     </div>
     <p class="meta" id="r-meta"></p>
+    <div class="must" id="r-must" hidden><span class="must-k">Die die must try</span><b id="r-must-t"></b></div>
+    <div class="addr" id="r-addr" hidden>
+      <p id="r-addr-t"></p>
+      <p id="r-hours-w" hidden><span class="small">Opening hours</span><br><span id="r-hours"></span></p>
+    </div>
     <p class="notes" id="r-notes"></p>
     <div class="row"><button id="spin">Spin</button></div>
     <div class="row" id="r-acts" hidden>
       <button class="btn p" id="eat">Makan here</button>
       <button class="btn" id="again">Another one</button>
-      <a class="btn" id="maps" href="https://www.google.com/maps" target="_blank" rel="noopener">Map</a>
+      <a class="btn" id="maps" href="https://www.google.com/maps" target="_blank" rel="noopener">Directions</a>
     </div>
     <p class="note" id="r-note"></p>
 
@@ -170,7 +185,7 @@ dialog h3{font-size:22px}
       <textarea id="i-text" placeholder="dish,place,area,cuisine,price,tags,notes,favourite&#10;Chicken rice,Maxwell Food Centre,Chinatown,Chinese,$,hawker; lunch,Go before 11,yes"></textarea>
       <div class="row" style="justify-content:flex-start"><button class="btn p" id="i-go">Check and add</button></div>
       <p class="note" id="i-msg" style="text-align:left"></p>
-      <p class="small" style="margin-top:14px">Columns, in this order if there's no header row: dish, place, area, cuisine, price, tags, notes, favourite. Price can be $ to $$$$ or a typical spend in SGD. Separate tags with semicolons.</p>
+      <p class="small" style="margin-top:14px">Columns, in this order if there's no header row: dish, place, area, cuisine, price, tags, notes, favourite, address1, address2, postal, hours, musttry. Only dish and place are needed. Price can be $ to $$$$ or a typical spend in SGD. Separate tags with semicolons.</p>
     </div>
     <div class="panel">
       <h3>Export your list</h3>
@@ -186,6 +201,7 @@ dialog h3{font-size:22px}
   </section>
 
   <p class="sync" id="sync">Opening your list...</p>
+  <footer class="copy">&copy; <span id="yr">2026</span> VinnytheHow</footer>
 </main>
 
 <dialog id="dlg">
@@ -193,6 +209,15 @@ dialog h3{font-size:22px}
     <h3 id="d-h">Add a spot</h3>
     <label for="e-dish">Dish or food</label><input id="e-dish" required maxlength="80" placeholder="Laksa" list="dl-dish">
     <label for="e-place">Place</label><input id="e-place" required maxlength="80" placeholder="Stall, shop or food centre">
+    <label for="e-must">Die die must try</label><input id="e-must" maxlength="100" placeholder="The one dish you must order here">
+    <fieldset>
+      <legend>Address</legend>
+      <label for="e-addr1">Address line 1</label><input id="e-addr1" maxlength="100" placeholder="1 Kadayanallur Street" autocomplete="off">
+      <label for="e-addr2">Address line 2</label><input id="e-addr2" maxlength="100" placeholder="#01-10 Maxwell Food Centre" autocomplete="off">
+      <label for="e-postal">Singapore postal code</label><input id="e-postal" maxlength="6" inputmode="numeric" pattern="\d{6}" title="6-digit postal code" placeholder="069184" autocomplete="off">
+      <a class="dlink" id="e-dir" href="#" target="_blank" rel="noopener" hidden>Get directions on Google Maps</a>
+    </fieldset>
+    <label for="e-hours">Opening hours</label><input id="e-hours" maxlength="160" placeholder="Tue–Sun 8am–2pm, closed Mon">
     <div class="grid">
       <div><label for="e-area">Area</label><input id="e-area" maxlength="40" list="dl-area" placeholder="Katong"></div>
       <div><label for="e-cuisine">Cuisine</label><input id="e-cuisine" maxlength="30" list="dl-cui" placeholder="Peranakan"></div>
@@ -225,7 +250,8 @@ const truthy=v=>v===true||/^(y|yes|true|1|x|fav|favourite|favorite)$/i.test(str(
 function priceOf(v){if(typeof v==='number')return v>=1&&v<=4?Math.round(v):v>4?(v<8?1:v<=20?2:v<=50?3:4):0;const s=str(v);if(!s)return 0;if(/^\$+$/.test(s))return Math.min(4,s.length);const n=parseFloat(s.replace(/[^\d.]/g,''));return isFinite(n)?priceOf(n):0}
 function tagsOf(v){const a=Array.isArray(v)?v:str(v).split(/[;|,]/);return [...new Set(a.map(t=>lc(t)).filter(Boolean))].slice(0,12)}
 const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
-function norm(o){o=o||{};return{dish:str(o.dish??o.food).slice(0,80),place:str(o.place??o.restaurant??o.stall).slice(0,80),area:str(o.area??o.location).slice(0,40),cuisine:cap(str(o.cuisine??o.type).slice(0,30)),price:priceOf(o.price??o.budget),tags:tagsOf(o.tags),notes:str(o.notes??o.note).slice(0,300),fav:truthy(o.fav??o.favourite??o.favorite),lastPicked:num(o.lastPicked),picks:num(o.picks),created:num(o.created)||Date.now()}}
+const postalOf=v=>{const d=str(v).replace(/\D/g,'');return d.length===5?'0'+d:d.slice(0,6)};
+function norm(o){o=o||{};return{dish:str(o.dish??o.food).slice(0,80),place:str(o.place??o.restaurant??o.stall).slice(0,80),area:str(o.area??o.location).slice(0,40),addr1:str(o.addr1??o.address1??o.address).slice(0,100),addr2:str(o.addr2??o.address2??o.unit).slice(0,100),postal:postalOf(o.postal??o.postcode),hours:str(o.hours??o.openingHours).slice(0,160),must:str(o.must??o.mustTry).slice(0,100),cuisine:cap(str(o.cuisine??o.type).slice(0,30)),price:priceOf(o.price??o.budget),tags:tagsOf(o.tags),notes:str(o.notes??o.note).slice(0,300),fav:truthy(o.fav??o.favourite??o.favorite),lastPicked:num(o.lastPicked),picks:num(o.picks),created:num(o.created)||Date.now()}}
 const newId=()=>'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const keyOf=s=>lc(s.dish)+'|'+lc(s.place);
 function ago(t){if(!t)return'';const d=Math.floor((Date.now()-t)/DAY);return d<=0?'today':d===1?'yesterday':d<7?d+' days ago':d<14?'last week':d<60?Math.round(d/7)+' weeks ago':Math.round(d/30)+' months ago'}
@@ -241,7 +267,7 @@ function setSync(t){$('sync').textContent=t}
 /* filters */
 function matches(s){
   const toks=lc(prefs.q).split(/\s+/).filter(Boolean);
-  if(toks.length){const hay=lc([s.dish,s.place,s.area,s.cuisine,s.notes,s.tags.join(' ')].join(' '));if(!toks.every(t=>hay.includes(t)))return false}
+  if(toks.length){const hay=lc([s.dish,s.place,s.area,s.cuisine,s.notes,s.must,s.addr1,s.addr2,s.postal,s.hours,s.tags.join(' ')].join(' '));if(!toks.every(t=>hay.includes(t)))return false}
   if(prefs.cui.length&&!prefs.cui.includes(s.cuisine))return false;
   if(prefs.area&&s.area!==prefs.area)return false;
   if(+prefs.price&&s.price&&s.price>+prefs.price)return false;
@@ -292,9 +318,15 @@ function showPick(id,kick){
   const bits=[s.area,s.cuisine,s.price?PR[s.price]+' '+PRT[s.price]:''].filter(Boolean);
   $('r-meta').innerHTML=bits.map(b=>`<b>${esc(b)}</b>`).join(' · ')+(s.tags.length?'<br>'+s.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join(''):'')+(s.lastPicked?`<br>Last eaten ${esc(ago(s.lastPicked))}`:'');
   $('r-notes').textContent=s.notes;
-  $('maps').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([s.place,s.area,'Singapore'].filter(Boolean).join(', '));
+  $('r-must').hidden=!s.must;$('r-must-t').textContent=s.must;
+  const ad=addrText(s);$('r-addr').hidden=!ad&&!s.hours;
+  $('r-addr-t').textContent=ad;$('r-addr-t').hidden=!ad;
+  $('r-hours').textContent=s.hours;$('r-hours-w').hidden=!s.hours;
+  $('maps').href=dirUrl(s);
   $('r-acts').hidden=false}
-function resetPick(){current=null;$('r-kick').textContent='Hungry?';$('r-dish').textContent='What to makan?';$('r-place').textContent="Spin and I'll pick from your list";$('r-meta').textContent='';$('r-notes').textContent='';$('r-acts').hidden=true}
+function resetPick(){current=null;$('r-kick').textContent='Hungry?';$('r-dish').textContent='What to makan?';$('r-place').textContent="Spin and I'll pick from your list";$('r-meta').textContent='';$('r-notes').textContent='';$('r-must').hidden=true;$('r-addr').hidden=true;$('r-acts').hidden=true}
+function addrText(s){return [s.addr1,s.addr2,s.postal?'Singapore '+s.postal:''].filter(Boolean).join(', ')}
+function dirUrl(s){const dest=s.addr1||s.postal?[s.place,s.addr1,s.postal?'Singapore '+s.postal:'Singapore'].filter(Boolean).join(', '):[s.place,s.area,'Singapore'].filter(Boolean).join(', ');return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(dest)}
 let spinning=false;
 function spin(){
   if(spinning)return;
@@ -316,26 +348,27 @@ function renderRecent(){
 /* list */
 function renderList(){
   const q=lc($('l-q').value).split(/\s+/).filter(Boolean),sort=$('l-sort').value;
-  let a=[...spots].filter(([,s])=>{const h=lc([s.dish,s.place,s.area,s.cuisine,s.notes,s.tags.join(' ')].join(' '));return q.every(t=>h.includes(t))});
+  let a=[...spots].filter(([,s])=>{const h=lc([s.dish,s.place,s.area,s.cuisine,s.notes,s.must,s.addr1,s.addr2,s.postal,s.hours,s.tags.join(' ')].join(' '));return q.every(t=>h.includes(t))});
   const by={dish:(x,y)=>x.dish.localeCompare(y.dish),place:(x,y)=>x.place.localeCompare(y.place),area:(x,y)=>(x.area||'~').localeCompare(y.area||'~')||x.dish.localeCompare(y.dish),recent:(x,y)=>(y.lastPicked||0)-(x.lastPicked||0),new:(x,y)=>y.created-x.created}[sort]||(()=>0);
   a.sort(([,x],[,y])=>by(x,y));
   const ul=$('items');
   if(!spots.size){ul.innerHTML=`<li class="empty"><h3>Your list is empty</h3><p>Add the dishes and places you love, import a file, or start with a few Singapore hawker classics and swap in your own later.</p><div class="row"><button class="btn p" data-act="add">Add a spot</button><button class="btn" data-act="sample">Load 8 sample spots</button><button class="btn" data-act="import">Import a file</button></div></li>`;return}
   if(!a.length){ul.innerHTML='<li class="empty"><p>No spots match that search.</p></li>';return}
-  ul.innerHTML=a.map(([id,s])=>`<li><button class="item" data-id="${esc(id)}"><b>${esc(s.dish)}</b>${s.fav?' <span class="star" aria-label="favourite">&#9733;</span>':''}<span class="s">${esc([s.place,s.area].filter(Boolean).join(' · '))}</span><span class="s">${esc([s.cuisine,s.price?PR[s.price]:'',s.lastPicked?'eaten '+ago(s.lastPicked):''].filter(Boolean).join(' · '))}</span>${s.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</button></li>`).join('')}
+  ul.innerHTML=a.map(([id,s])=>`<li><button class="item" data-id="${esc(id)}"><b>${esc(s.dish)}</b>${s.fav?' <span class="star" aria-label="favourite">&#9733;</span>':''}<span class="s">${esc([s.place,s.area].filter(Boolean).join(' · '))}</span>${s.must?`<span class="mt">Must try: ${esc(s.must)}</span>`:''}<span class="s">${esc([s.cuisine,s.price?PR[s.price]:'',s.lastPicked?'eaten '+ago(s.lastPicked):''].filter(Boolean).join(' · '))}</span>${s.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</button></li>`).join('')}
 function renderAll(){renderFilters();renderList();renderRecent();if(current&&!spots.has(current))resetPick()}
 
 /* tabs */
 function show(v){for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-selected',String(b.dataset.v===v));for(const x of ['pick','list','io'])$('v-'+x).hidden=x!==v;LS.set('mr.tab',v);scrollTo(0,0)}
 
 /* edit dialog */
-const F=['dish','place','area','cuisine','tags','notes'];
+const F=['dish','place','area','cuisine','tags','notes','must','addr1','addr2','postal','hours'];
+function updDir(){const s=norm({place:$('e-place').value,area:$('e-area').value,addr1:$('e-addr1').value,postal:$('e-postal').value});const ok=s.place&&(s.addr1||s.postal.length===6);$('e-dir').hidden=!ok;if(ok)$('e-dir').href=dirUrl(s)}
 function openEdit(id){
   editId=id||null;const s=id?spots.get(id):norm({});
   $('d-h').textContent=id?'Edit spot':'Add a spot';
   for(const f of F)$('e-'+f).value=f==='tags'?s.tags.join(', '):s[f];
   $('e-price').value=String(s.price);$('e-fav').checked=s.fav;
-  $('d-del').hidden=!id;
+  $('d-del').hidden=!id;updDir();
   try{$('dlg').showModal()}catch(e){$('dlg').setAttribute('open','')}
   setTimeout(()=>$('e-dish').focus(),30)}
 function closeEdit(){try{$('dlg').close()}catch(e){$('dlg').removeAttribute('open')}}
@@ -351,13 +384,13 @@ function toast(t,undo){undoFn=undo||null;$('toast-t').textContent=t;$('toast-b')
 
 /* import / export */
 function parseCSV(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}row.push(f);rows.push(row);return rows.filter(r=>r.some(x=>x.trim()))}
-const ALIAS={dish:'dish',food:'dish',item:'dish',place:'place',restaurant:'place',stall:'place',shop:'place',name:'place',area:'area',location:'area',neighbourhood:'area',neighborhood:'area',cuisine:'cuisine',type:'cuisine',price:'price',budget:'price',cost:'price',tags:'tags',tag:'tags',notes:'notes',note:'notes',comments:'notes',favourite:'fav',favorite:'fav',fav:'fav',lastpicked:'lastPicked',picks:'picks'};
-const ORDER=['dish','place','area','cuisine','price','tags','notes','fav'];
+const ALIAS={dish:'dish',food:'dish',item:'dish',place:'place',restaurant:'place',stall:'place',shop:'place',name:'place',area:'area',location:'area',neighbourhood:'area',neighborhood:'area',cuisine:'cuisine',type:'cuisine',price:'price',budget:'price',cost:'price',tags:'tags',tag:'tags',notes:'notes',note:'notes',comments:'notes',favourite:'fav',favorite:'fav',fav:'fav',lastpicked:'lastPicked',picks:'picks',address:'addr1',address1:'addr1',addressline:'addr1',addressline1:'addr1',addr1:'addr1',street:'addr1',address2:'addr2',addressline2:'addr2',addr2:'addr2',unit:'addr2',postal:'postal',postalcode:'postal',postcode:'postal',zip:'postal',hours:'hours',openinghours:'hours',opening:'hours',openinghour:'hours',musttry:'must',diediemusttry:'must',must:'must',signature:'must',mustorder:'must'};
+const ORDER=['dish','place','area','cuisine','price','tags','notes','fav','addr1','addr2','postal','hours','must'];
 function parseInput(t){
   t=t.replace(/^\uFEFF/,'').trim();if(!t)return[];
   if(t[0]==='['||t[0]==='{'){const j=JSON.parse(t);const a=Array.isArray(j)?j:Array.isArray(j.spots)?j.spots:[];return a.map(norm)}
   const rows=parseCSV(t);let cols=ORDER;
-  const h=rows[0].map(x=>ALIAS[lc(x).replace(/[^a-z]/g,'')]);
+  const h=rows[0].map(x=>ALIAS[lc(x).replace(/[^a-z0-9]/g,'')]);
   if(h.includes('dish')||h.includes('place')){cols=h;rows.shift()}
   return rows.map(r=>{const o={};cols.forEach((c,i)=>{if(c&&r[i]!=null)o[c]=r[i]});return norm(o)})}
 function addMany(list,label){
@@ -366,7 +399,7 @@ function addMany(list,label){
   saveLocal();renderAll();
   const parts=[`${added} ${added===1?'spot':'spots'} added${label?' '+label:''}.`];if(dup)parts.push(`${dup} already on your list.`);if(bad)parts.push(`${bad} skipped for missing a dish or place.`);
   return parts.join(' ')}
-function toCSV(){const q=v=>{v=String(v??'');return/[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};return [ORDER.join(',')].concat([...spots.values()].map(s=>[s.dish,s.place,s.area,s.cuisine,PR[s.price],s.tags.join('; '),s.notes,s.fav?'yes':''].map(q).join(','))).join('\n')}
+function toCSV(){const q=v=>{v=String(v??'');return/[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};return [ORDER.join(',')].concat([...spots.values()].map(s=>[s.dish,s.place,s.area,s.cuisine,PR[s.price],s.tags.join('; '),s.notes,s.fav?'yes':'',s.addr1,s.addr2,s.postal,s.hours,s.must].map(q).join(','))).join('\n')}
 function toJSON(){return JSON.stringify({app:'Makan Radar',version:1,spots:[...spots.values()]},null,1)}
 async function copyOut(text,label){const o=$('x-out');o.value=text;o.hidden=false;try{await navigator.clipboard.writeText(text);toast(label+' copied')}catch(e){o.focus();o.select();toast('Select the text below and copy it')}}
 function fileName(){const d=new Date();return `makan-radar-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.csv`}
@@ -399,6 +432,8 @@ $('add').addEventListener('click',()=>openEdit());
 $('items').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)return openEdit(b.dataset.id);const a=e.target.closest('[data-act]');if(!a)return;
   if(a.dataset.act==='add')openEdit();else if(a.dataset.act==='import')show('io');else if(a.dataset.act==='sample'){a.disabled=true;toast(addMany(SAMPLE.map(norm),'from the samples'))}});
 $('frm').addEventListener('submit',e=>{e.preventDefault();saveEdit()});
+for(const i of ['e-place','e-addr1','e-postal'])$(i).addEventListener('input',updDir);
+$('e-postal').addEventListener('input',e=>{const v=e.target.value.replace(/\D/g,'').slice(0,6);if(v!==e.target.value)e.target.value=v;e.target.setCustomValidity(v&&v.length!==6?'Singapore postal codes have 6 digits':'')});
 $('d-cancel').addEventListener('click',closeEdit);
 $('d-del').addEventListener('click',()=>{const id=editId,old=spots.get(id);closeEdit();if(!old)return;remove(id);toast('Deleted '+old.dish,()=>put(id,old))});
 $('toast-b').addEventListener('click',()=>{const f=undoFn;$('toast').hidden=true;undoFn=null;if(f)f()});
@@ -426,6 +461,7 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 
 /* boot */
+$('yr').textContent=Math.max(2026,new Date().getFullYear());
 initFilterInputs();
 $('l-sort').value=LS.get('mr.sort','dish');
 loadArr(LS.get('mr.local',[]));
