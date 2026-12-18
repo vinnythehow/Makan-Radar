@@ -21,7 +21,7 @@
 Stop the endless *"eat what ah?" … "anything lor"* loop. Add the food spots you love, tell the radar what you're craving, and spin. It picks one for you.
 
 - 🎯 **Spin the radar** for a random pick from your own list
-- 🌶️ **Filter by craving**: keyword, cuisine, area, budget and favourites
+- 🌶️ **Filter by craving**: keyword, cuisine (Chinese, Malay, Indian, Western…), area, budget from $ to $$$$$ Big Spender!!, and favourites
 - 🔁 **Skips places you ate at recently**, from 1 to 30 days
 - ⭐ **Favourites** get a better chance of being picked
 - 🍜 **Die die must try**: note the one dish you must order at each place
@@ -56,7 +56,7 @@ CSV columns, in this order if there's no header row:
 dish, place, area, cuisine, price, tags, notes, favourite, address1, address2, postal, hours, musttry
 ```
 
-Only `dish` and `place` are required. Importing only adds spots: duplicates (same dish at the same place) are skipped, your existing spots are never changed, someone else's "last eaten" dates are not copied, and an import can be undone in one tap. Price can be `$` to `$$$$` or a typical spend in SGD. Separate tags with semicolons.
+Only `dish` and `place` are required. Importing only adds spots: duplicates (same dish at the same place) are skipped, your existing spots are never changed, someone else's "last eaten" dates are not copied, and an import can be undone in one tap. Price can be `$` to `$$$$$` (S$100+, Big Spender!!) or a typical spend in SGD. Separate tags with semicolons.
 
 ```csv
 dish,place,area,cuisine,price,tags,notes,favourite,address1,address2,postal,hours,musttry

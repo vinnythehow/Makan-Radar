@@ -161,7 +161,7 @@ var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/cou
       <div class="grid">
         <div><label for="f-area">Area</label><select id="f-area"><option value="">Anywhere</option></select></div>
         <div><label for="f-price">Budget per person</label><select id="f-price">
-          <option value="0">Any budget</option><option value="1">$ under S$8</option><option value="2">Up to $$ S$8–20</option><option value="3">Up to $$$ S$20–50</option></select></div>
+          <option value="0">Any budget</option><option value="1">$ under S$8</option><option value="2">Up to $$ S$8–20</option><option value="3">Up to $$$ S$20–50</option><option value="4">Up to $$$$ S$50–100</option><option value="5">$$$$$ Big Spender!! Anything goes</option></select></div>
       </div>
       <div class="grid">
         <div><label for="f-avoid">Skip places eaten in the last</label><select id="f-avoid">
@@ -198,7 +198,7 @@ var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/cou
       <div class="row" style="justify-content:flex-start"><button class="btn p" id="i-go">Check and add</button></div>
       <p class="note" id="i-msg" style="text-align:left"></p>
       <button class="btn r" id="i-undo" hidden>Undo this import</button>
-      <p class="small" style="margin-top:14px">Columns, in this order if there's no header row: dish, place, area, cuisine, price, tags, notes, favourite, address1, address2, postal, hours, musttry. Only dish and place are needed. Price can be $ to $$$$ or a typical spend in SGD. Separate tags with semicolons.</p>
+      <p class="small" style="margin-top:14px">Columns, in this order if there's no header row: dish, place, area, cuisine, price, tags, notes, favourite, address1, address2, postal, hours, musttry. Only dish and place are needed. Price can be $ to $$$$$ or a typical spend in SGD. Separate tags with semicolons.</p>
     </div>
     <div class="panel">
       <h3>Export your list</h3>
@@ -241,7 +241,7 @@ var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/cou
       <div><label for="e-cuisine">Cuisine</label><input id="e-cuisine" maxlength="30" list="dl-cui" placeholder="Peranakan"></div>
     </div>
     <div class="grid">
-      <div><label for="e-price">Price per person</label><select id="e-price"><option value="0">Not sure</option><option value="1">$ under S$8</option><option value="2">$$ S$8–20</option><option value="3">$$$ S$20–50</option><option value="4">$$$$ S$50+</option></select></div>
+      <div><label for="e-price">Price per person</label><select id="e-price"><option value="0">Not sure</option><option value="1">$ under S$8</option><option value="2">$$ S$8–20</option><option value="3">$$$ S$20–50</option><option value="4">$$$$ S$50–100</option><option value="5">$$$$$ S$100+ Big Spender!!</option></select></div>
       <div><label class="check" for="e-fav"><input type="checkbox" id="e-fav"> Favourite</label></div>
     </div>
     <label for="e-tags">Tags</label><input id="e-tags" maxlength="120" placeholder="hawker, supper, spicy">
@@ -259,7 +259,7 @@ const $=i=>document.getElementById(i);
 function gc(path,title){let n=0;(function go(){const g=window.goatcounter;if(g&&g.count){try{g.count({path:path,title:title||path,event:true})}catch(e){}}else if(n++<20)setTimeout(go,500)})()}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-gc]');if(a)gc(a.dataset.gc,a.dataset.gcTitle)},true);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const PR=['','$','$$','$$$','$$$$'],PRT=['','under S$8','S$8–20','S$20–50','S$50+'];
+const PR=['','$','$$','$$$','$$$$','$$$$$'],PRT=['','under S$8','S$8–20','S$20–50','S$50–100','S$100+ Big Spender!!'];
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const DAY=864e5;
 let spots=new Map(),current=null,skip=new Set(),editId=null,undoFn=null,toastT=0;
@@ -268,7 +268,9 @@ const str=v=>String(v??'').trim();
 const lc=v=>str(v).toLowerCase();
 const num=v=>{const n=Number(v);return isFinite(n)&&n>0?n:0};
 const truthy=v=>v===true||/^(y|yes|true|1|x|fav|favourite|favorite)$/i.test(str(v));
-function priceOf(v){if(typeof v==='number')return v>=1&&v<=4?Math.round(v):v>4?(v<8?1:v<=20?2:v<=50?3:4):0;const s=str(v);if(!s)return 0;if(/^\$+$/.test(s))return Math.min(4,s.length);const n=parseFloat(s.replace(/[^\d.]/g,''));return isFinite(n)?priceOf(n):0}
+/* price level 1-5. Whole numbers 1-5 are levels (as saved in JSON); other numbers and text like "S$12" are a spend in SGD */
+const money=n=>!(n>0)?0:n<8?1:n<=20?2:n<=50?3:n<=100?4:5;
+function priceOf(v){if(typeof v==='number')return Number.isInteger(v)&&v>=1&&v<=5?v:money(v);const s=str(v);if(!s)return 0;if(/^\$+$/.test(s))return Math.min(5,s.length);if(/^[1-4]$/.test(s))return +s;const n=parseFloat(s.replace(/[^\d.]/g,''));return isFinite(n)?money(n):0}
 function tagsOf(v){const a=Array.isArray(v)?v:str(v).split(/[;|,]/);return [...new Set(a.map(t=>lc(t)).filter(Boolean))].slice(0,12)}
 const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
 const postalOf=v=>{const d=str(v).replace(/\D/g,'');return d.length===5?'0'+d:d.slice(0,6)};
@@ -307,7 +309,7 @@ function renderFilters(){
   if(prefs.area&&!areas.includes(prefs.area))prefs.area='';
   sel.value=prefs.area;
   $('dl-area').innerHTML=areas.map(a=>`<option value="${esc(a)}">`).join('');
-  $('dl-cui').innerHTML=cuis.map(a=>`<option value="${esc(a)}">`).join('');
+  $('dl-cui').innerHTML=[...new Set(cuis.concat(['Chinese','Malay','Indian','Western','Peranakan','Japanese','Korean','Thai','Seafood','Fusion']))].sort().map(a=>`<option value="${esc(a)}">`).join('');
   $('dl-dish').innerHTML=[...new Set(all.map(s=>s.dish))].sort().map(a=>`<option value="${esc(a)}">`).join('');
   renderCount()}
 function renderCount(){

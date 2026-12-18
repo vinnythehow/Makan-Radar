@@ -1,6 +1,6 @@
 // Makan Radar service worker: makes the app installable and work offline.
 // Bump VERSION whenever you change any file so phones pick up the update.
-const VERSION = 'mr-v6';
+const VERSION = 'mr-v7';
 const CORE = [
   './',
   './index.html',
