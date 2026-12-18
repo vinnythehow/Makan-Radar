@@ -56,7 +56,7 @@ CSV columns, in this order if there's no header row:
 dish, place, area, cuisine, price, tags, notes, favourite, address1, address2, postal, hours, musttry
 ```
 
-Only `dish` and `place` are required. Price can be `$` to `$$$$` or a typical spend in SGD. Separate tags with semicolons.
+Only `dish` and `place` are required. Importing only adds spots: duplicates (same dish at the same place) are skipped, your existing spots are never changed, someone else's "last eaten" dates are not copied, and an import can be undone in one tap. Price can be `$` to `$$$$` or a typical spend in SGD. Separate tags with semicolons.
 
 ```csv
 dish,place,area,cuisine,price,tags,notes,favourite,address1,address2,postal,hours,musttry

@@ -190,13 +190,14 @@ var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/cou
   <section id="v-io" hidden>
     <div class="panel" style="margin-top:0">
       <h3>Import spots</h3>
-      <p class="small">Pick a CSV or JSON file, or paste the rows below. Duplicates (same dish at the same place) are skipped.</p>
+      <p class="small">Pick a CSV or JSON file, or paste the rows below. Spots already on your list (same dish at the same place) are skipped, and nothing on your list gets changed. Their "last eaten" dates are not copied over. Made a mistake? You can undo the whole import.</p>
       <label for="i-file">File</label>
       <input type="file" id="i-file" accept=".csv,.json,.txt,text/csv,application/json">
       <label for="i-text">Or paste here</label>
       <textarea id="i-text" placeholder="dish,place,area,cuisine,price,tags,notes,favourite&#10;Chicken rice,Maxwell Food Centre,Chinatown,Chinese,$,hawker; lunch,Go before 11,yes"></textarea>
       <div class="row" style="justify-content:flex-start"><button class="btn p" id="i-go">Check and add</button></div>
       <p class="note" id="i-msg" style="text-align:left"></p>
+      <button class="btn r" id="i-undo" hidden>Undo this import</button>
       <p class="small" style="margin-top:14px">Columns, in this order if there's no header row: dish, place, area, cuisine, price, tags, notes, favourite, address1, address2, postal, hours, musttry. Only dish and place are needed. Price can be $ to $$$$ or a typical spend in SGD. Separate tags with semicolons.</p>
     </div>
     <div class="panel">
@@ -413,12 +414,19 @@ function parseInput(t){
   const h=rows[0].map(x=>ALIAS[lc(x).replace(/[^a-z0-9]/g,'')]);
   if(h.includes('dish')||h.includes('place')){cols=h;rows.shift()}
   return rows.map(r=>{const o={};cols.forEach((c,i)=>{if(c&&r[i]!=null)o[c]=r[i]});return norm(o)})}
+/* Adds spots without touching existing ones. Imported spots start fresh: someone else's
+   "last eaten" dates and pick counts are dropped, so they don't mix into your history.
+   Returns {msg, ids}; ids lets the import be undone. */
 function addMany(list,label){
-  const have=new Set([...spots.values()].map(keyOf));let added=0,dup=0,bad=0;
-  for(const s of list){if(!s.dish||!s.place){bad++;continue}const k=keyOf(s);if(have.has(k)){dup++;continue}have.add(k);spots.set(newId(),s);added++}
+  const have=new Set([...spots.values()].map(keyOf));let dup=0,bad=0;const ids=[],now=Date.now();
+  for(const s of list){if(!s.dish||!s.place){bad++;continue}const k=keyOf(s);if(have.has(k)){dup++;continue}have.add(k);
+    const id=newId()+ids.length;spots.set(id,Object.assign({},s,{lastPicked:0,picks:0,created:now}));ids.push(id)}
   saveLocal();renderAll();
-  const parts=[`${added} ${added===1?'spot':'spots'} added${label?' '+label:''}.`];if(dup)parts.push(`${dup} already on your list.`);if(bad)parts.push(`${bad} skipped for missing a dish or place.`);
-  return parts.join(' ')}
+  const added=ids.length,parts=[`${added} ${added===1?'spot':'spots'} added${label?' '+label:''}.`];if(dup)parts.push(`${dup} already on your list.`);if(bad)parts.push(`${bad} skipped for missing a dish or place.`);
+  return{msg:parts.join(' '),ids}}
+let lastImport=null;
+function undoImport(ids){let n=0;for(const id of ids)if(spots.delete(id))n++;saveLocal();renderAll();lastImport=null;$('i-undo').hidden=true;
+  $('i-msg').textContent=`Import undone. ${n} ${n===1?'spot':'spots'} removed, the rest of your list is untouched.`;toast('Import undone')}
 function toCSV(){const q=v=>{v=String(v??'');return/[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};return [ORDER.join(',')].concat([...spots.values()].map(s=>[s.dish,s.place,s.area,s.cuisine,PR[s.price],s.tags.join('; '),s.notes,s.fav?'yes':'',s.addr1,s.addr2,s.postal,s.hours,s.must].map(q).join(','))).join('\n')}
 function toJSON(){return JSON.stringify({app:'Makan Radar',version:1,spots:[...spots.values()]},null,1)}
 async function copyOut(text,label){const o=$('x-out');o.value=text;o.hidden=false;try{await navigator.clipboard.writeText(text);toast(label+' copied')}catch(e){o.focus();o.select();toast('Select the text below and copy it')}}
@@ -450,7 +458,7 @@ $('l-q').addEventListener('input',renderList);
 $('l-sort').addEventListener('change',()=>{LS.set('mr.sort',$('l-sort').value);renderList()});
 $('add').addEventListener('click',()=>openEdit());
 $('items').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)return openEdit(b.dataset.id);const a=e.target.closest('[data-act]');if(!a)return;
-  if(a.dataset.act==='add')openEdit();else if(a.dataset.act==='import')show('io');else if(a.dataset.act==='sample'){a.disabled=true;toast(addMany(SAMPLE.map(norm),'from the samples'))}});
+  if(a.dataset.act==='add')openEdit();else if(a.dataset.act==='import')show('io');else if(a.dataset.act==='sample'){a.disabled=true;const r=addMany(SAMPLE.map(norm),'from the samples');toast(r.msg,r.ids.length?()=>{for(const id of r.ids)spots.delete(id);saveLocal();renderAll()}:null)}});
 $('frm').addEventListener('submit',e=>{e.preventDefault();saveEdit()});
 for(const i of ['e-place','e-addr1','e-postal'])$(i).addEventListener('input',updDir);
 $('e-postal').addEventListener('input',e=>{const v=e.target.value.replace(/\D/g,'').slice(0,6);if(v!==e.target.value)e.target.value=v;e.target.setCustomValidity(v&&v.length!==6?'Singapore postal codes have 6 digits':'')});
@@ -460,7 +468,11 @@ $('toast-b').addEventListener('click',()=>{const f=undoFn;$('toast').hidden=true
 $('i-file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(f.size>2e6){$('i-msg').textContent='That file is over 2 MB. Try a smaller one.';return}$('i-text').value=await f.text();$('i-msg').textContent=`Loaded ${f.name}. Tap Check and add.`});
 $('i-go').addEventListener('click',()=>{let list;try{list=parseInput($('i-text').value)}catch(e){$('i-msg').textContent="I couldn't read that. Check it's a CSV with commas or valid JSON.";return}
   if(!list.length){$('i-msg').textContent='Nothing to add yet. Pick a file or paste some rows first.';return}
-  $('i-msg').textContent=addMany(list);$('i-text').value='';$('i-file').value=''});
+  const r=addMany(list);$('i-msg').textContent=r.msg;$('i-text').value='';$('i-file').value='';
+  lastImport=r.ids.length?r.ids:null;$('i-undo').hidden=!lastImport;
+  if(lastImport)$('i-undo').textContent=`Undo this import (${r.ids.length} ${r.ids.length===1?'spot':'spots'})`;
+  if(lastImport){const ids=lastImport;toast(r.msg.split('.')[0]+'.',()=>undoImport(ids))}});
+$('i-undo').addEventListener('click',()=>{if(lastImport)undoImport(lastImport)});
 $('x-csv').addEventListener('click',()=>copyOut(toCSV(),'CSV'));
 $('x-json').addEventListener('click',()=>copyOut(toJSON(),'JSON'));
 $('x-dl').addEventListener('click',()=>{const n=fileName(),u=URL.createObjectURL(new Blob([toCSV()],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Saved '+n)});
