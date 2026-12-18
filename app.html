@@ -91,6 +91,10 @@ ul{list-style:none;margin:0;padding:0}
 .sync{font-size:13px;color:var(--mut);text-align:center;margin-top:28px}
 .copy{font-size:12px;color:var(--mut);text-align:center;margin-top:10px;opacity:.8}
 .copy a{color:inherit}
+.disc-box{padding:18px}
+.disc-box h3{font-size:22px;margin-bottom:8px}
+.disc-txt{max-height:62dvh;overflow:auto;font-size:15px}
+.disc-txt p{margin:0 0 10px}
 .btn.kopi{display:inline-flex;margin-top:10px;background:var(--yel);border-color:var(--yel);color:#1a1311;text-decoration:none}
 .banner{background:var(--yel);color:#1a1311;border-radius:14px;padding:12px 14px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .banner p{margin:0;flex:1 1 200px;font-weight:600}
@@ -216,10 +220,14 @@ var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/cou
       <p class="small">It's free, no ads. If it settled your makan dilemma, you can belanja me a kopi. No pressure one.</p>
       <a class="btn kopi" data-gc="kopi-click" data-gc-title="Kopi link: app Import tab" href="https://buymeacoffee.com/vinnythehow" target="_blank" rel="noopener">☕ Belanja me a kopi</a>
     </div>
+    <div class="panel disc-p">
+      <p class="small"><b>Disclaimer:</b> Makan Radar is a free hobby app provided "as is", with no warranty. You use it at your own risk, and VinnytheHow is not responsible for any loss, including damage to your device or lost data. Your list is saved only on this phone, so export a backup regularly. Food spot details may be wrong or out of date, so check with the outlet before you go.</p>
+      <button class="btn" id="disc-open" style="margin-top:6px">Read the full disclaimer</button>
+    </div>
   </section>
 
   <p class="sync" id="sync">Opening your list...</p>
-  <footer class="copy">&copy; <span id="yr">2026</span> VinnytheHow · <a data-gc="kopi-click" data-gc-title="Kopi link: app footer" href="https://buymeacoffee.com/vinnythehow" target="_blank" rel="noopener">Belanja me a kopi ☕</a></footer>
+  <footer class="copy">&copy; <span id="yr">2026</span> VinnytheHow · <a href="#" id="disc-link">Disclaimer</a> · <a data-gc="kopi-click" data-gc-title="Kopi link: app footer" href="https://buymeacoffee.com/vinnythehow" target="_blank" rel="noopener">Belanja me a kopi ☕</a></footer>
 </main>
 
 <dialog id="dlg">
@@ -248,6 +256,22 @@ var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/cou
     <label for="e-notes">Notes</label><textarea id="e-notes" maxlength="300" style="min-height:80px;font:inherit" placeholder="Order the large bowl, closed Mondays"></textarea>
     <div class="dacts"><button type="button" class="btn r" id="d-del">Delete</button><span class="sp"></span><button type="button" class="btn" id="d-cancel">Cancel</button><button type="submit" class="btn p" id="d-save">Save</button></div>
   </form>
+</dialog>
+<dialog id="disc-dlg" aria-labelledby="disc-h">
+  <div class="disc-box">
+    <h3 id="disc-h">Disclaimer</h3>
+    <div class="disc-txt">
+<p>Makan Radar is a free hobby project made by VinnytheHow in Singapore. It is provided <b>"as is" and "as available"</b>, without any warranty of any kind, express or implied. That includes no warranty that it will work without errors, interruptions or bugs, or that it fits any particular purpose.</p>
+<p><b>Use at your own risk.</b> By installing or using Makan Radar, you agree that you do so at your own risk. To the fullest extent allowed by law, VinnytheHow is not responsible for any loss or damage of any kind that comes from using, or not being able to use, the app. This includes damage to your phone or other devices, loss of data, or any other direct or indirect loss.</p>
+<p><b>Your data.</b> Your food list is saved only in your phone's browser storage. It is not backed up anywhere. Uninstalling the app, clearing your browser data, or a phone or browser update could delete your list permanently. You are responsible for keeping your own backups using the Export feature.</p>
+<p><b>Food spot information.</b> Everything in your list, such as addresses, opening hours, prices and dishes, is entered by you or imported from others. It may be wrong or out of date. Always check with the food outlet before you go. The 8 sample spots are examples only and may not be current. Makan Radar is not linked to, sponsored by or endorsed by any restaurant, hawker stall or food centre.</p>
+<p><b>Food and health.</b> Makan Radar only suggests where to eat. It does not give any information about allergens, ingredients, halal status, hygiene or food safety. Please check these with the food outlet yourself.</p>
+<p><b>Third-party services.</b> The app links to services run by other companies, including Google Maps for directions, Buy Me a Coffee for tips, and GoatCounter for anonymous usage counts. VinnytheHow does not control these services and is not responsible for them. Their own terms and privacy policies apply.</p>
+<p><b>Changes.</b> The app, and this disclaimer, may be updated, changed or taken offline at any time without notice.</p>
+<p>&copy; 2026 VinnytheHow. All rights reserved.</p>
+    </div>
+    <div class="dacts"><span class="sp"></span><button type="button" class="btn p" id="disc-close">OK</button></div>
+  </div>
 </dialog>
 <datalist id="dl-area"></datalist><datalist id="dl-cui"></datalist><datalist id="dl-dish"></datalist>
 <div id="toast" hidden role="status"><span id="toast-t"></span><button id="toast-b">Undo</button></div>
@@ -484,6 +508,11 @@ $('x-share').addEventListener('click',async()=>{try{await navigator.share({files
 
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+
+/* disclaimer */
+function openDiscDlg(e){if(e)e.preventDefault();try{$('disc-dlg').showModal()}catch(x){$('disc-dlg').setAttribute('open','')}$('disc-dlg').querySelector('.disc-txt').scrollTop=0}
+$('disc-open').addEventListener('click',openDiscDlg);$('disc-link').addEventListener('click',openDiscDlg);
+$('disc-close').addEventListener('click',()=>{try{$('disc-dlg').close()}catch(x){$('disc-dlg').removeAttribute('open')}});
 
 /* boot */
 /* count each new install once: the first time the app is opened on this phone */

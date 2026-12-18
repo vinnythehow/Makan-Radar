@@ -87,6 +87,24 @@ Makan Radar is free. If it settled your makan dilemma, you can [belanja me a kop
 
 More of my 3D designs and projects: [vwx.sg](https://vwx.sg) · MakerWorld [@VinnytheHow](https://makerworld.com/en/@VinnytheHow)
 
+## Disclaimer
+
+Makan Radar is a free hobby project made by VinnytheHow in Singapore. It is provided **"as is" and "as available"**, without any warranty of any kind, express or implied. That includes no warranty that it will work without errors, interruptions or bugs, or that it fits any particular purpose.
+
+**Use at your own risk.** By installing or using Makan Radar, you agree that you do so at your own risk. To the fullest extent allowed by law, VinnytheHow is not responsible for any loss or damage of any kind that comes from using, or not being able to use, the app. This includes damage to your phone or other devices, loss of data, or any other direct or indirect loss.
+
+**Your data.** Your food list is saved only in your phone's browser storage. It is not backed up anywhere. Uninstalling the app, clearing your browser data, or a phone or browser update could delete your list permanently. You are responsible for keeping your own backups using the Export feature.
+
+**Food spot information.** Everything in your list, such as addresses, opening hours, prices and dishes, is entered by you or imported from others. It may be wrong or out of date. Always check with the food outlet before you go. The 8 sample spots are examples only and may not be current. Makan Radar is not linked to, sponsored by or endorsed by any restaurant, hawker stall or food centre.
+
+**Food and health.** Makan Radar only suggests where to eat. It does not give any information about allergens, ingredients, halal status, hygiene or food safety. Please check these with the food outlet yourself.
+
+**Third-party services.** The app links to services run by other companies, including Google Maps for directions, Buy Me a Coffee for tips, and GoatCounter for anonymous usage counts. VinnytheHow does not control these services and is not responsible for them. Their own terms and privacy policies apply.
+
+**Changes.** The app, and this disclaimer, may be updated, changed or taken offline at any time without notice.
+
+© 2026 VinnytheHow. All rights reserved.
+
 ---
 
 <p align="center">© 2026 VinnytheHow · Made in Singapore 🇸🇬</p>

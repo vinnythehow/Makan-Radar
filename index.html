@@ -90,6 +90,8 @@ summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px;border-rad
 .g{padding:0 4px 22px 64px}
 .g p{margin:0 0 10px}
 .g ul{margin:0 0 10px;padding-left:20px}
+.disc p{font-size:15px}
+footer a{color:inherit}
 .g li{margin:4px 0}
 .chip{display:inline-block;background:var(--soft);border:2px solid var(--line);border-radius:999px;padding:1px 10px;font-weight:600;font-size:14px;white-space:nowrap}
 .chip.y{background:var(--yel);border-color:var(--yel)}
@@ -264,6 +266,19 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
           <p>Because of that, uninstalling the app or clearing your browser data will wipe your list. Export a backup once in a while to be safe.</p>
         </div>
       </details>
+      <details id="disclaimer">
+        <summary><span class="ic" aria-hidden="true">📜</span><span class="t"><b>Disclaimer</b><span>Please read before using</span></span></summary>
+        <div class="g disc">
+<p>Makan Radar is a free hobby project made by VinnytheHow in Singapore. It is provided <b>"as is" and "as available"</b>, without any warranty of any kind, express or implied. That includes no warranty that it will work without errors, interruptions or bugs, or that it fits any particular purpose.</p>
+<p><b>Use at your own risk.</b> By installing or using Makan Radar, you agree that you do so at your own risk. To the fullest extent allowed by law, VinnytheHow is not responsible for any loss or damage of any kind that comes from using, or not being able to use, the app. This includes damage to your phone or other devices, loss of data, or any other direct or indirect loss.</p>
+<p><b>Your data.</b> Your food list is saved only in your phone's browser storage. It is not backed up anywhere. Uninstalling the app, clearing your browser data, or a phone or browser update could delete your list permanently. You are responsible for keeping your own backups using the Export feature.</p>
+<p><b>Food spot information.</b> Everything in your list, such as addresses, opening hours, prices and dishes, is entered by you or imported from others. It may be wrong or out of date. Always check with the food outlet before you go. The 8 sample spots are examples only and may not be current. Makan Radar is not linked to, sponsored by or endorsed by any restaurant, hawker stall or food centre.</p>
+<p><b>Food and health.</b> Makan Radar only suggests where to eat. It does not give any information about allergens, ingredients, halal status, hygiene or food safety. Please check these with the food outlet yourself.</p>
+<p><b>Third-party services.</b> The app links to services run by other companies, including Google Maps for directions, Buy Me a Coffee for tips, and GoatCounter for anonymous usage counts. VinnytheHow does not control these services and is not responsible for them. Their own terms and privacy policies apply.</p>
+<p><b>Changes.</b> The app, and this disclaimer, may be updated, changed or taken offline at any time without notice.</p>
+<p>&copy; 2026 VinnytheHow. All rights reserved.</p>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -302,7 +317,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 <footer>
   <p class="kopi-t">Like Makan Radar? It's free, but a kopi keeps me going.</p>
   <a class="kopi" data-gc="kopi-click" data-gc-title="Kopi link: guide page" href="https://buymeacoffee.com/vinnythehow" target="_blank" rel="noopener">☕ Belanja me a kopi</a>
-  <p style="margin:14px 0 0">&copy; <span id="yr">2026</span> VinnytheHow · Makan Radar</p>
+  <p style="margin:14px 0 0">&copy; <span id="yr">2026</span> VinnytheHow · Makan Radar · <a href="#disclaimer" data-disc>Disclaimer</a></p>
 </footer>
 
 <div class="bar" id="bar" aria-hidden="true">
@@ -364,6 +379,10 @@ if('IntersectionObserver' in window){
 }
 
 $('yr').textContent=Math.max(2026,new Date().getFullYear());
+/* open the disclaimer when linked to it */
+function openDisc(){const d=$('disclaimer');if(!d)return;d.open=true;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),50)}
+document.querySelectorAll('[data-disc]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'','#disclaimer');openDisc()}));
+if(location.hash==='#disclaimer')openDisc();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
