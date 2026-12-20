@@ -1,6 +1,7 @@
 // Makan Radar service worker: makes the app installable and work offline.
 // Bump VERSION whenever you change any file so phones pick up the update.
-const VERSION = 'mr-v8';
+const PREFIX = 'mr-';
+const VERSION = 'mr-v9';
 const CORE = [
   './',
   './index.html',
@@ -21,7 +22,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k.startsWith(PREFIX) && !k.startsWith(VERSION)).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

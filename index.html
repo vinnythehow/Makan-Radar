@@ -5,7 +5,7 @@
 <script>
 /* If someone opens this page from the installed app, go straight to the working app. */
 (function(){var m=function(q){return window.matchMedia&&matchMedia(q).matches};
-if(m('(display-mode: standalone)')||m('(display-mode: fullscreen)')||m('(display-mode: minimal-ui)')||navigator.standalone===true)location.replace('./app.html');})();
+if(m('(display-mode: standalone)')||m('(display-mode: fullscreen)')||m('(display-mode: minimal-ui)')||navigator.standalone===true)location.replace('./app.html'+location.hash);})();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Makan Radar: install the food picker app</title>
@@ -65,6 +65,22 @@ a{color:var(--red)}
 .done h3{font-size:22px;color:var(--red)}
 .done p{margin:6px 0 0}
 
+.gift{position:relative;background:#fff;color:var(--ink);border-radius:22px;padding:18px;margin:26px auto 0;max-width:460px;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.gift h2{font-size:24px;color:var(--red)}
+.gift p{margin:8px 0 0;font-size:16px}
+.gift ol{margin:8px 0 0;padding-left:20px;font-size:15px}
+.gift .row2{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.gift button{min-height:44px;border-radius:12px;border:2px solid var(--ink);background:#fff;font:800 15px "Plus Jakarta Sans",sans-serif;padding:8px 14px;cursor:pointer}
+.gift button.p{background:var(--ink);color:#fff}
+.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 18px;margin:22px -20px 0;scrollbar-width:thin}
+.shot{flex:0 0 min(62vw,250px);scroll-snap-align:center;margin:0;min-width:0}
+.shot .ph{background:var(--ink);border-radius:30px;padding:8px;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.shot img{display:block;width:100%;height:auto;border-radius:23px}
+.shot figcaption{margin-top:10px;font-size:15px;color:var(--mut);text-align:center}
+.shot figcaption b{display:block;color:var(--ink);font-size:16px}
+.shots-nav{display:flex;justify-content:center;gap:10px;margin-top:4px}
+.shots-nav button{min-width:48px;min-height:44px;border-radius:999px;border:2px solid var(--line);background:#fff;font:800 18px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.shots-nav button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 /* sections */
 section{padding:56px 0 8px}
 .kick{font:400 14px "Dela Gothic One",sans-serif;letter-spacing:.08em;color:var(--red);text-transform:uppercase}
@@ -141,6 +157,16 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   <div class="wrap">
     <div class="brand"><img src="icons/icon-192.png" alt=""><b>Makan Radar</b></div>
     <div class="hero-in">
+      <div class="gift" id="gift" hidden role="status">
+        <h2 id="gift-h">🍜 Makan spots for you!</h2>
+        <p id="gift-t"></p>
+        <ol>
+          <li>Install Makan Radar with the yellow button below. It's free.</li>
+          <li>Open it from your home screen. The spots will be waiting for you to add.</li>
+        </ol>
+        <p class="small-i" style="font-size:14px;color:var(--mut)" id="gift-ios">On iPhone, tap <b>Copy link</b> first. After installing, open the app, go to <b>Import</b>, paste the link and tap <b>Check and add</b>.</p>
+        <div class="row2"><button class="p" type="button" id="gift-copy">Copy link</button></div>
+      </div>
       <h1>Eat what ah?</h1>
       <p class="lede">Stop the "anything lor" loop. Spin the radar and it picks from your own favourite food spots.</p>
       <div class="mini-radar" aria-hidden="true"></div>
@@ -175,6 +201,21 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   </section>
 
   <section>
+    <p class="kick">See it in action</p>
+    <h2>Steady app, swipe to see</h2>
+    <div class="shots" id="shots" tabindex="0" aria-label="App screenshots">
+      <figure class="shot"><div class="ph"><img src="screens/1-pick.jpg" width="540" height="1168" loading="lazy" alt="Makan Radar screen: Spin lah!"></div><figcaption><b>Spin lah!</b>It picks one spot for you, with the die die must try dish</figcaption></figure>
+      <figure class="shot"><div class="ph"><img src="screens/2-craving.jpg" width="540" height="1168" loading="lazy" alt="Makan Radar screen: Craving what ah?"></div><figcaption><b>Craving what ah?</b>Filter by keyword, cuisine, area and budget</figcaption></figure>
+      <figure class="shot"><div class="ph"><img src="screens/3-group-vote.jpg" width="540" height="1168" loading="lazy" alt="Makan Radar screen: Group vote"></div><figcaption><b>Group vote</b>Each kaki secretly ticks what they're OK with</figcaption></figure>
+      <figure class="shot"><div class="ph"><img src="screens/4-vote-results.jpg" width="540" height="1168" loading="lazy" alt="Makan Radar screen: Everyone agrees"></div><figcaption><b>Everyone agrees</b>The radar spins only on what the group likes</figcaption></figure>
+      <figure class="shot"><div class="ph"><img src="screens/5-share-link.jpg" width="540" height="1168" loading="lazy" alt="Makan Radar screen: Share as link"></div><figcaption><b>Share as link</b>Send your spots to kakis on WhatsApp</figcaption></figure>
+      <figure class="shot"><div class="ph"><img src="screens/6-help.jpg" width="540" height="1168" loading="lazy" alt="Makan Radar screen: Help built in"></div><figcaption><b>Help built in</b>Tap Help in the app any time</figcaption></figure>
+    </div>
+    <div class="shots-nav"><button type="button" id="sh-prev" aria-label="Previous screenshot">←</button><button type="button" id="sh-next" aria-label="Next screenshot">→</button></div>
+    <p class="sub" style="text-align:center;font-size:14px">Screenshots use sample spots.</p>
+  </section>
+
+  <section>
     <p class="kick">Help guide</p>
     <h2>What each part does</h2>
     <p class="sub">Tap a topic to open it.</p>
@@ -183,10 +224,10 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       <details>
         <summary><span class="ic" aria-hidden="true">🎯</span><span class="t"><b>Spin the radar</b><span>Let it pick for you</span></span></summary>
         <div class="g">
-          <p>On the <span class="chip">Pick</span> tab, tap the big yellow <span class="chip y">Spin</span> button. The radar scans your list and lands on one dish and place.</p>
+          <p>On the <span class="chip">Pick</span> tab, tap the big yellow <span class="chip y">Spin lah!</span> button. The radar scans your list and lands on one dish and place.</p>
           <ul>
             <li><span class="chip">Makan here</span> marks it as eaten today, so it won't come up again so soon.</li>
-            <li><span class="chip">Another one</span> spins again and skips the one you just saw.</li>
+            <li><span class="chip">Another one leh</span> spins again and skips the one you just saw.</li>
             <li><span class="chip">Directions</span> opens Google Maps with the route to the place.</li>
           </ul>
           <p>Favourites, and places you haven't eaten at for a while, get a slightly better chance of coming up.</p>
@@ -196,7 +237,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
       <details>
         <summary><span class="ic" aria-hidden="true">🌶️</span><span class="t"><b>Filter by craving</b><span>Narrow it down before spinning</span></span></summary>
         <div class="g">
-          <p>Under <b>What are you craving?</b> you can mix and match:</p>
+          <p>Under <b>Craving what ah?</b> you can mix and match:</p>
           <ul>
             <li><b>Craving or keyword</b>: type anything, like <i>noodles</i>, <i>spicy</i> or <i>supper</i>. It searches dishes, places, tags, notes and addresses.</li>
             <li><b>Cuisine</b>: tap one or more chips, like <span class="chip r">Chinese</span> <span class="chip">Malay</span> <span class="chip">Indian</span> <span class="chip">Western</span></li>
@@ -241,7 +282,33 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
             <li>Tap any spot to <b>edit</b> it, or to <b>delete</b> it.</li>
             <li>Deleted by mistake? Tap <span class="chip y">Undo</span> on the pop-up within 5 seconds.</li>
           </ul>
-          <p>The <b>Recently eaten</b> panel on the Pick tab shows your last 5 meals.</p>
+          <p>The <b>Recently makan already</b> panel on the Pick tab shows your last 5 meals.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="ic" aria-hidden="true">👫</span><span class="t"><b>Group vote</b><span>End the "anything lor" debate</span></span></summary>
+        <div class="g">
+          <p>Eating with friends and nobody can decide? Tap <span class="chip">👫 Group vote</span> under the Spin button.</p>
+          <ul>
+            <li>Choose how many kakis (2 to 10) and how many spots to vote on. The shortlist comes from your current filters. Not keen on it? Tap <b>Shuffle</b>.</li>
+            <li>Pass the phone around. Each kaki taps every spot they're OK with, in secret. Can't be bothered? <b>Anything also can 🤷</b> ticks them all.</li>
+            <li>The results show who voted for what. The radar then spins only on the spots <b>everyone</b> agreed on. If nobody fully agrees, it spins on the ones with the most votes.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="ic" aria-hidden="true">🔗</span><span class="t"><b>Share your list with a link</b><span>Send your spots to friends</span></span></summary>
+        <div class="g">
+          <p>On the <span class="chip">Import</span> tab, tap <span class="chip r">🔗 Share as link</span>.</p>
+          <ul>
+            <li>Add your name so friends know who it's from, then choose all your spots, favourites only, or just the ones matching your filters.</li>
+            <li>Tap <b>Make link</b>, then <b>Send link</b> (WhatsApp, Telegram and so on) or <b>Copy link</b>.</li>
+            <li>Your friend taps the link and Makan Radar asks if they want to add your spots. Spots they already have are skipped, and your eating history isn't included.</li>
+          </ul>
+          <p class="tip"><b>Friend doesn't have the app yet?</b> The link opens this page first, so they can install it. On iPhone, they copy the link, install, then paste it in the app's Import tab.</p>
+          <p>Imported spots get a tag like <b>from-jason</b>, so typing <i>from-jason</i> in the craving search shows only Jason's picks. You can change or clear the name before adding.</p>
         </div>
       </details>
 
@@ -250,7 +317,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
         <div class="g">
           <p>On the <span class="chip">Import</span> tab:</p>
           <ul>
-            <li><b>Import</b> a CSV or JSON file, or paste rows straight in. Importing only <b>adds</b> spots: anything already on your list is skipped, and your own spots are never changed. A friend's "last eaten" dates aren't copied over, and <span class="chip r">Undo this import</span> removes everything that import added.</li>
+            <li><b>Import</b> a CSV or JSON file, paste rows straight in, or paste a share link. Fill in <b>Whose list is this?</b> to tag the spots, like <b>from-jason</b>. Importing only <b>adds</b> spots: anything already on your list is skipped, and your own spots are never changed. A friend's "last eaten" dates aren't copied over, and <span class="chip r">Undo this import</span> removes everything that import added.</li>
             <li><b>Export</b> with Copy CSV, Copy JSON, Download CSV, or <b>Share list</b> to send it on WhatsApp or Telegram.</li>
           </ul>
           <p>CSV columns: <code>dish, place, area, cuisine, price, tags, notes, favourite, address1, address2, postal, hours, musttry</code>. Only dish and place are needed.</p>
@@ -262,6 +329,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
         <summary><span class="ic" aria-hidden="true">🔒</span><span class="t"><b>Your data and privacy</b><span>Where your list is kept</span></span></summary>
         <div class="g">
           <p>Your list is saved <b>only on your phone</b>. There's no account, your list is never uploaded, and nobody else can see it, not even me.</p>
+          <p><b>Share links</b> carry the spots inside the link itself, after the # sign. That part of a link is never sent to any website, so your list only goes to the people you send it to.</p>
           <p>To know how many people use the app, it sends anonymous counts (like "page visited" or "app opened for the first time") to <a href="https://www.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a>. No cookies, no names, and nothing about your food list.</p>
           <p>Because of that, uninstalling the app or clearing your browser data will wipe your list. Export a backup once in a while to be safe.</p>
         </div>
@@ -292,9 +360,11 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
     <h3>No install button on my iPhone?</h3>
     <p>iPhones install from Safari only: tap Share, then "Add to Home Screen". If you opened this link inside WhatsApp, Instagram or Telegram, open it in Safari first.</p>
     <h3>How do I get updates?</h3>
-    <p>Automatically. When there's a new version, close the app and open it again.</p>
+    <p>Automatically. When there's a new version, close the app and open it again. A "What's new" pop-up shows you what changed.</p>
+    <h3>Is there help inside the app?</h3>
+    <p>Yes. Tap <b>Help</b> at the top of the app any time for this same guide.</p>
     <h3>Does it need internet?</h3>
-    <p>Only to install it and for Google Maps directions. Spinning and your list work offline.</p>
+    <p>Only to install it and for Google Maps directions. Spinning, group votes and your list work offline.</p>
   </section>
 
 </main>
@@ -379,6 +449,26 @@ if('IntersectionObserver' in window){
 }
 
 $('yr').textContent=Math.max(2026,new Date().getFullYear());
+/* screenshot gallery buttons and arrow keys */
+{const sc=$('shots'),step=d=>{const f=sc.querySelector('.shot');sc.scrollBy({left:d*((f?f.offsetWidth:250)+16),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+ $('sh-prev').addEventListener('click',()=>step(-1));$('sh-next').addEventListener('click',()=>step(1));
+ sc.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}else if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});}
+
+/* someone shared a list: show who and how many, and keep it for the app to pick up */
+(async()=>{
+  const m=location.hash.match(/#import=([A-Za-z0-9_-]+)/);if(!m)return;
+  const code=m[1];
+  const dec=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const b=atob(t),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
+  let name='',n=0;
+  try{let u=dec(code.slice(1));if(code[0]==='z')u=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());else if(code[0]!=='j')throw 0;
+    const o=JSON.parse(new TextDecoder().decode(u));if(!o||o.v!==1||!Array.isArray(o.s))throw 0;name=String(o.n||'').trim().slice(0,20);n=o.s.length}
+  catch(e){$('gift-h').textContent='Hmm, this share link looks broken';$('gift-t').textContent='Ask your kaki to send it again. You can still install Makan Radar below.';$('gift').hidden=false;$('gift').querySelector('ol').hidden=true;$('gift-ios').hidden=true;$('gift-copy').hidden=true;return}
+  try{localStorage.setItem('mr.pending',JSON.stringify({code,at:Date.now()}))}catch(e){}
+  $('gift-t').textContent=`${name||'Your kaki'} shared ${n} makan ${n===1?'spot':'spots'} with you on Makan Radar.`;
+  $('gift-ios').hidden=!ios;$('gift').hidden=false;
+  $('gift-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);$('gift-copy').textContent='Copied! ✓'}catch(e){$('gift-copy').textContent='Copy the address bar instead'}});
+  gc('share-link-open','Share link opened on guide page');
+})();
 /* open the disclaimer when linked to it */
 function openDisc(){const d=$('disclaimer');if(!d)return;d.open=true;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),50)}
 document.querySelectorAll('[data-disc]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'','#disclaimer');openDisc()}));

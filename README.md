@@ -22,6 +22,9 @@ Stop the endless *"eat what ah?" … "anything lor"* loop. Add the food spots yo
 
 - 🎯 **Spin the radar** for a random pick from your own list
 - 🌶️ **Filter by craving**: keyword, cuisine (Chinese, Malay, Indian, Western…), area, budget from $ to $$$$$ Big Spender!!, and favourites
+- 👫 **Group vote**: pass the phone around, everyone ticks what they're OK with, and the radar spins only on what the group agrees on
+- 🔗 **Share your list as a link**: friends tap it to add your spots, tagged like `from-jason`
+- ❓ **Help page built in**, plus a one-time *What's new* pop-up after each update
 - 🔁 **Skips places you ate at recently**, from 1 to 30 days
 - ⭐ **Favourites** get a better chance of being picked
 - 🍜 **Die die must try**: note the one dish you must order at each place
@@ -30,6 +33,21 @@ Stop the endless *"eat what ah?" … "anything lor"* loop. Add the food spots yo
 - 📥 **Import and export** your list as CSV or JSON, or share it on WhatsApp or Telegram
 - 📴 **Works offline** once installed
 - 🔒 **Private**: your list is saved only on your phone. No login, no ads
+
+## Screenshots
+
+<p align="center">
+  <img src="screens/1-pick.jpg" width="200" alt="Spin result with the die die must try dish">
+  <img src="screens/3-group-vote.jpg" width="200" alt="Group vote">
+  <img src="screens/5-share-link.jpg" width="200" alt="Share as link">
+</p>
+<p align="center">
+  <img src="screens/2-craving.jpg" width="200" alt="Craving filters">
+  <img src="screens/4-vote-results.jpg" width="200" alt="Group vote results">
+  <img src="screens/6-help.jpg" width="200" alt="Help page in the app">
+</p>
+
+<p align="center"><i>Screenshots use sample spots.</i></p>
 
 ## Install it
 
@@ -65,7 +83,7 @@ Laksa,328 Katong Laksa,Katong,Peranakan,$,spicy,,yes,51 East Coast Road,,428770,
 
 ## Your data
 
-Everything is stored in your phone's browser storage. Your list is never uploaded and there is no account. The app sends anonymous usage counts (visits, installs, first opens) to [GoatCounter](https://www.goatcounter.com), with no cookies and no personal info. Uninstalling the app or clearing browser data deletes your list, so use **Export** now and then to keep a backup. To move to a new phone, export on the old one and import on the new one.
+Everything is stored in your phone's browser storage. Your list is never uploaded and there is no account. The app sends anonymous usage counts (visits, installs, first opens) to [GoatCounter](https://www.goatcounter.com), with no cookies and no personal info. **Share links** carry the spots after the `#` in the link, which browsers never send to any server. Uninstalling the app or clearing browser data deletes your list, so use **Export** now and then to keep a backup. To move to a new phone, export on the old one and import on the new one.
 
 ## How it's built
 
@@ -78,8 +96,9 @@ A Progressive Web App (PWA): plain HTML, CSS and JavaScript, with no frameworks 
 | `manifest.webmanifest` | App name, icons and colours used when installing |
 | `sw.js` | Service worker that makes the app work offline |
 | `icons/` | App icons and the QR code |
+| `screens/` | Screenshots used on the guide page and in this README |
 
-**Releasing an update:** upload the changed files, then bump `VERSION` in `sw.js` (for example `mr-v4` to `mr-v5`) so installed phones pick up the new version. To test the app in a normal browser, open `app.html#preview`.
+**Releasing an update:** upload the changed files, then bump `VERSION` in `sw.js` (for example `mr-v9` to `mr-v10`) so installed phones pick up the new version. To show a *What's new* pop-up, raise `APP_V` in `app.html` and add the new items to `NEWS`. To test the app in a normal browser, open `app.html#preview`.
 
 ## Support
 
