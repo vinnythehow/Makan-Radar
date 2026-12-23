@@ -95,6 +95,7 @@ A Progressive Web App (PWA): plain HTML, CSS and JavaScript, with no frameworks 
 | `app.html` | The actual app, which opens only when installed |
 | `manifest.webmanifest` | App name, icons and colours used when installing |
 | `sw.js` | Service worker that makes the app work offline |
+| `xmas.js` | Christmas look. Turns itself on from 15 December and off from 2 January |
 | `icons/` | App icons and the QR code |
 | `screens/` | Screenshots used on the guide page and in this README |
 
